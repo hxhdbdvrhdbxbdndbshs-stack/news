@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CASE-1851 GLOBAL NEWS — ธันวา บุษประจง ร่วมกับ Gemini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --line: rgba(220, 38, 38, 0.18);
+      --ink: #111827;
+      --muted: #4b5563;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 14px 14px 56px; }
+    .ticker { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--red); font-family: 'IBM Plex Mono', 'Noto Sans Thai', sans-serif; font-size: 12px; overflow: hidden; }
+    .live-pill { padding: 2px 10px; border-radius: 999px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--red), var(--red-dark)); white-space: nowrap; }
+    .ticker-text { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header { margin-top: 10px; padding: 14px 18px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(17, 24, 39, 0.05); }
+    .header h1 { font-size: clamp(20px, 3.8vw, 28px); font-weight: 800; color: var(--red-dark); }
+    .header p { font-size: 12.5px; color: var(--red); font-weight: 700; margin-top: 2px; }
+    .hero { margin-top: 14px; padding: clamp(22px, 5vw, 40px); border-radius: 26px; background: linear-gradient(155deg, #ffffff, #fff5f5); border: 2px solid var(--red); box-shadow: 0 20px 50px rgba(220, 38, 38, 0.12); cursor: pointer; }
+    .kicker { display: inline-block; font-family: 'IBM Plex Mono', sans-serif; font-size: 12px; font-weight: 700; color: var(--red); padding: 4px 12px; border-radius: 999px; background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.35); margin-bottom: 12px; }
+    .hero h2 { font-size: clamp(24px, 4.8vw, 44px); font-weight: 800; line-height: 1.2; color: #111827; margin-bottom: 10px; }
+    .hero p { font-size: 15.5px; line-height: 1.75; color: var(--muted); max-width: 780px; margin-bottom: 16px; }
+    .hero-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--red-dark); font-weight: 700; }
+    .controls { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .search { flex: 1 1 240px; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-family: inherit; font-size: 14px; }
+    .chip { padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .chip.active { background: var(--red); border-color: var(--red-dark); color: #fff; }
+    .grid { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .card { padding: 18px; border-radius: 20px; background: #fff; border: 1px solid var(--line); cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+    .card:hover { border-color: var(--red); }
+    .meta { font-family: 'IBM Plex Mono', sans-serif; font-size: 11.5px; font-weight: 700; color: var(--red); display: flex; justify-content: space-between; gap: 8px; }
+    .card h3 { font-size: 18px; line-height: 1.4; }
+    .card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+    .read-link { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--red-dark); }
+    .modal { position: fixed; inset: 0; z-index: 70; display: none; place-items: center; padding: 16px; background: rgba(17, 24, 39, 0.65); overflow-y: auto; }
+    .modal.show { display: grid; }
+    .sheet { width: 100%; max-width: 740px; max-height: 88dvh; overflow-y: auto; padding: clamp(20px, 4vw, 32px); border-radius: 24px; background: #fff; border: 2px solid var(--red); }
+    .sheet h2 { font-size: clamp(22px, 4vw, 32px); line-height: 1.28; margin: 10px 0; }
+    .body-text { font-size: 15.5px; line-height: 1.9; white-space: pre-line; margin-top: 12px; }
+    .btn { padding: 10px 15px; border-radius: 12px; border: 1px solid var(--red-dark); background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .footer { margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ticker">
+      <span class="live-pill">WORLD EXCLUSIVE</span>
+      <span class="ticker-text">ธันวา บุษประจง ร่วมกับ Gemini สร้างปรากฏการณ์ระดับโลก — CASE-1851 GLOBAL NEWS</span>
+    </div>
+    <header class="header">
+      <h1>CASE-1851 GLOBAL NEWS</h1>
+      <p>พัฒนาโดย ธันวา บุษประจง ร่วมกับ Gemini</p>
+    </header>
+    <section class="hero" id="hero" onclick="openArticle(currentLeadId)"></section>
+    <div class="controls">
+      <input class="search" id="q" type="search" placeholder="ค้นหาหัวข่าว, หมวด หรือคีย์เวิร์ด..." />
+      <div id="chips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+    <main class="grid" id="grid"></main>
+    <footer class="footer">CASE-1851 Global News • พัฒนาโดย ธันวา บุษประจง ร่วมกับ Gemini</footer>
+  </div>
+  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+    <article class="sheet" id="sheet"></article>
+  </div>
+  <script>
+    const KEY = 'case1851_articles_v1';
+    const CATS = ['All', 'Global Tech', 'Creator Economy', 'Spotlight'];
+    const fallback = [
+      { id: 'n1', cat: 'Global Tech', date: '2026-12-23', by: 'ธันวา บุษประจง × Gemini', title: 'ธันวา บุษประจง ร่วมกับ Gemini สร้างปรากฏการณ์ระดับโลก เปิดตัว CASE-1851', lead: 'เว็บข่าวโทนขาว–แดงแยกหน้าบ้านและหน้าหลังบ้านชัดเจน พร้อมเปิดอ่านเนื้อหาเต็มทันที', body: 'หน้าบ้านนี้เปิดให้ผู้อ่านค้นหา กรองหมวด และกดอ่านข่าวเต็มได้ทันที ส่วนการเพิ่มหรือลบข่าวให้จัดการผ่านไฟล์ admin.html แยกต่างหาก' },
+      { id: 'n2', cat: 'Creator Economy', date: '2026-12-22', by: 'CASE-1851 Desk', title: 'แยกหน้าบ้านกับหลังบ้านบน GitHub Pages ดียังไง', lead: 'ลดปุ่มแอดมินออกจากสายตาคนดู และจัดระเบียบไฟล์ให้ดูแลง่ายขึ้น', body: 'เมื่อแยก index.html และ admin.html คนดูจะไม่เห็นปุ่มเผยแพร่ข่าวบนหน้าหลัก' }
+    ];
+    let articles = fallback, activeCat = 'All', currentLeadId = 'n1';
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    function loadArticles() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length) articles = arr; }
+      } catch (_) {}
+      return fetch('./news.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((data) => {
+        if (Array.isArray(data) && data.length && !localStorage.getItem(KEY)) articles = data;
+      }).catch(() => {});
+    }
+    function openArticle(id) {
+      const a = articles.find((x) => x.id === id) || articles[0];
+      if (!a) return;
+      document.getElementById('sheet').innerHTML = `<div class="meta"><span>${esc(a.cat)}</span><span>${esc(a.date)}</span></div><h2>${esc(a.title)}</h2><div style="font-size:13px;color:var(--red-dark);font-weight:700;margin-bottom:10px;">โดย ${esc(a.by)}</div><p style="color:var(--muted);line-height:1.75;padding-bottom:12px;border-bottom:1px solid var(--line);">${esc(a.lead)}</p><div class="body-text">${esc(a.body)}</div><div style="margin-top:20px;text-align:right;"><button class="btn" type="button" onclick="closeModal()">ปิดหน้าอ่านข่าว</button></div>`;
+      document.getElementById('modal').classList.add('show');
+    }
+    function closeModal() { document.getElementById('modal').classList.remove('show'); }
+    function render() {
+      const lead = articles[0];
+      currentLeadId = lead ? lead.id : '';
+      if (lead) document.getElementById('hero').innerHTML = `<div class="kicker">HEADLINE // ${esc(lead.cat)}</div><h2>${esc(lead.title)}</h2><p>${esc(lead.lead)}</p><div class="hero-foot"><span>${esc(lead.by)} • ${esc(lead.date)}</span><span>แตะเพื่ออ่านข่าวฉบับเต็ม →</span></div>`;
+      document.getElementById('chips').innerHTML = CATS.map((c) => `<button class="chip ${activeCat === c ? 'active' : ''}" type="button" onclick="setCat('${c}')">${c}</button>`).join('');
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const list = articles.filter((a) => (activeCat === 'All' || a.cat === activeCat) && (!q || (a.title + a.lead + a.body + a.cat).toLowerCase().includes(q)));
+      document.getElementById('grid').innerHTML = list.length ? list.map((a) => `<article class="card" onclick="openArticle('${esc(a.id)}')"><div class="meta"><span>${esc(a.cat)}</span><span>${esc(a.date)}</span></div><h3>${esc(a.title)}</h3><p>${esc(a.lead)}</p><div class="read-link">อ่านข่าวเต็ม →</div></article>`).join('') : `<div class="card"><h3>ไม่พบข่าว</h3></div>`;
+    }
+    function setCat(c) { activeCat = c; render(); }
+    document.getElementById('q').oninput = render;
+    loadArticles().then(render);
+  </script>
+</body>
+</html>
