@@ -3,78 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CASE-1851 ADMIN — หลังบ้านจัดการข่าว</title>
+  <title>หลังบ้านสายตรงข่าวไทย — SAIDTRONG ADMIN</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg: #f6f7f9; --panel: #fff; --line: rgba(220,38,38,.2); --ink: #111827; --muted: #4b5563; --red: #dc2626; --red-dark: #991b1b; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif; padding: 16px; }
-    .wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 14px; }
-    .box { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
-    h1 { color: var(--red-dark); font-size: 22px; }
-    .sub { color: var(--red); font-size: 12.5px; font-weight: 700; margin-top: 2px; }
-    .field, .textarea, .select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); font-family: inherit; font-size: 14px; margin-top: 8px; }
-    .textarea { min-height: 130px; resize: vertical; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .btn { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-family: inherit; font-weight: 700; cursor: pointer; }
-    .btn.primary { background: linear-gradient(135deg, var(--red), var(--red-dark)); border-color: var(--red-dark); color: #fff; }
-    .item { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; }
-    .item:last-child { border-bottom: none; }
-    .item small { color: var(--muted); display: block; }
+    :root { --bg:#f6f7f9; --panel:#fff; --line:rgba(220,38,38,.2); --ink:#111827; --muted:#4b5563; --red:#dc2626; --red-dark:#991b1b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans','Noto Sans Thai',sans-serif; padding:16px; }
+    .wrap { max-width:860px; margin:0 auto; display:grid; gap:14px; }
+    .box { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:18px; }
+    h1 { color:var(--red-dark); font-size:22px; }
+    .sub { color:var(--red); font-size:12.5px; font-weight:700; margin-top:2px; }
+    label { display:block; font-size:12.5px; font-weight:700; color:var(--muted); margin-top:10px; }
+    .field, .textarea, .select { width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line); font-family:inherit; font-size:14px; margin-top:5px; background:#fff; }
+    .textarea { min-height:120px; resize:vertical; }
+    .drop-zone { margin-top:6px; padding:16px; border:2px dashed rgba(220,38,38,.45); border-radius:16px; background:#fff8f8; text-align:center; }
+    .preview-grid { margin-top:10px; display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; }
+    .thumb-wrap { position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--line); aspect-ratio:4/3; background:#f3f4f6; }
+    .thumb-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+    .thumb-del { position:absolute; top:4px; right:4px; width:24px; height:24px; border-radius:999px; border:none; background:rgba(17,24,39,.8); color:#fff; font-weight:700; cursor:pointer; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .btn { padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--ink); font-family:inherit; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+    .btn.primary { background:linear-gradient(135deg,var(--red),var(--red-dark)); border-color:var(--red-dark); color:#fff; }
+    .item { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:12px 0; border-bottom:1px solid #eee; }
+    .item:last-child { border-bottom:none; }
+    .item small { color:var(--muted); display:block; }
+    .status { font-size:12.5px; font-weight:700; color:var(--red-dark); margin-top:8px; min-height:18px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="box">
-      <h1>CASE-1851 Admin Desk</h1>
-      <div class="sub">พัฒนาโดย ธันวา บุษประจง ร่วมกับ Gemini</div>
+      <h1>โต๊ะข่าวสายตรงข่าวไทย</h1>
+      <div class="sub">SAIDTRONG NEWS • ระบบจัดการข่าวสาร</div>
+
+      <label>หมวดข่าว</label>
       <select class="select" id="cat">
-        <option value="Global Tech">Global Tech</option>
-        <option value="Creator Economy">Creator Economy</option>
-        <option value="Spotlight">Spotlight</option>
+        <option value="กระแสร้อนแรง">กระแสร้อนแรง</option>
+        <option value="ดารา">ดารา</option>
+        <option value="บันเทิง">บันเทิง</option>
+        <option value="ข่าวด่วน">ข่าวด่วน</option>
+        <option value="อาชญากรรม">อาชญากรรม</option>
+        <option value="กีฬา">กีฬา</option>
+        <option value="เทคโนโลยี">เทคโนโลยี</option>
       </select>
+
+      <label>วันและเวลาที่เผยแพร่ (เว้นว่างเพื่อใช้เวลาปัจจุบัน)</label>
+      <input class="field" type="datetime-local" id="dt" />
+
+      <label>พาดหัวข่าว</label>
       <input class="field" id="title" placeholder="พาดหัวข่าว..." />
-      <input class="field" id="lead" placeholder="คำโปรยสั้นๆ..." />
-      <textarea class="textarea" id="body" placeholder="เนื้อหาข่าวฉบับเต็ม..."></textarea>
+
+      <label>คำโปรยสั้นๆ</label>
+      <input class="field" id="lead" placeholder="สรุปใจความสำคัญ..." />
+
+      <label>เนื้อหาข่าวฉบับเต็ม</label>
+      <textarea class="textarea" id="body" placeholder="พิมพ์เนื้อหาข่าว..."></textarea>
+
+      <label>อัปรูปภาพจากเครื่อง (เลือกได้หลายรูป / ไม่จำกัด)</label>
+      <div class="drop-zone">
+        <input id="fileInput" type="file" accept="image/*" multiple />
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">ระบบจะย่อขนาดรูปอัตโนมัติเพื่อประหยัดพื้นที่เก็บข้อมูล</div>
+      </div>
+      <div class="preview-grid" id="previewGrid"></div>
+
+      <div class="status" id="statusMsg"></div>
       <div class="row">
         <button class="btn primary" type="button" onclick="addNews()">บันทึกข่าวลงหน้าบ้าน</button>
         <button class="btn" type="button" onclick="exportJson()">ดาวน์โหลด news.json</button>
-        <a class="btn" href="./index.html" style="text-decoration:none;">เปิดหน้าบ้าน</a>
+        <a class="btn" href="./index.html">เปิดหน้าบ้าน</a>
       </div>
     </div>
+
     <div class="box">
       <h2 style="font-size:17px;margin-bottom:8px;">รายการข่าวทั้งหมด</h2>
       <div id="list"></div>
     </div>
   </div>
+
   <script>
-    const KEY = 'case1851_articles_v1';
-    const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const KEY = 'saidtrong_articles_v1';
+    let draftImages = [];
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const fmtDate = (iso) => {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso || '');
+      return d.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }) + ' น.';
+    };
+
+    function compressImage(file, maxW = 1280, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('fileInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      document.getElementById('statusMsg').textContent = `กำลังเตรียมรูป ${files.length} ไฟล์...`;
+      for (const f of files) {
+        try {
+          const dataUrl = await compressImage(f);
+          draftImages.push(dataUrl);
+        } catch (_) {}
+      }
+      e.target.value = '';
+      document.getElementById('statusMsg').textContent = `แนบรูปแล้ว ${draftImages.length} รูป`;
+      renderDraftImages();
+    });
+
+    function removeDraftImg(idx) {
+      draftImages.splice(idx, 1);
+      renderDraftImages();
+    }
+
+    function renderDraftImages() {
+      document.getElementById('previewGrid').innerHTML = draftImages.map((src, i) => `
+        <div class="thumb-wrap">
+          <img src="${src}" alt="รูปที่ ${i + 1}" />
+          <button class="thumb-del" type="button" onclick="removeDraftImg(${i})">×</button>
+        </div>`).join('');
+    }
+
     function getArticles() {
       try { const a = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(a)) return a; } catch (_) {}
       return [];
     }
-    function setArticles(a) { localStorage.setItem(KEY, JSON.stringify(a)); render(); }
+
+    function setArticles(a) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(a));
+        document.getElementById('statusMsg').textContent = 'บันทึกเรียบร้อย';
+      } catch (_) {
+        document.getElementById('statusMsg').textContent = 'พื้นที่เก็บข้อมูลในเครื่องเต็ม ลองลดจำนวนหรือขนาดรูปลง';
+      }
+      render();
+    }
+
     function addNews() {
       const title = document.getElementById('title').value.trim();
       const lead = document.getElementById('lead').value.trim();
       const body = document.getElementById('body').value.trim();
       const cat = document.getElementById('cat').value;
-      if (!title || !body) return;
+      const dtVal = document.getElementById('dt').value;
+      const createdAt = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
+      if (!title || !body) {
+        document.getElementById('statusMsg').textContent = 'กรุณากรอกพาดหัวข่าวและเนื้อหาข่าว';
+        return;
+      }
       const arr = getArticles();
-      arr.unshift({ id: 'n_' + Date.now(), cat, date: new Date().toISOString().slice(0, 10), by: 'ธันวา บุษประจง × Gemini', title, lead: lead || body.slice(0, 110), body });
+      arr.unshift({
+        id: 'n_' + Date.now(),
+        cat,
+        createdAt,
+        by: 'กองบรรณาธิการสายตรงข่าวไทย',
+        title,
+        lead: lead || body.slice(0, 110),
+        body,
+        images: draftImages.slice()
+      });
       setArticles(arr);
-      document.getElementById('title').value = ''; document.getElementById('lead').value = ''; document.getElementById('body').value = '';
+      ['title', 'lead', 'body', 'dt'].forEach((id) => { document.getElementById(id).value = ''; });
+      draftImages = [];
+      renderDraftImages();
     }
+
     function removeNews(id) { setArticles(getArticles().filter((x) => x.id !== id)); }
+
     function exportJson() {
       const blob = new Blob([JSON.stringify(getArticles(), null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = 'news.json'; a.click(); URL.revokeObjectURL(url);
     }
+
     function render() {
       const arr = getArticles();
-      document.getElementById('list').innerHTML = arr.length ? arr.map((x) => `<div class="item"><div><strong>${esc(x.title)}</strong><small>${esc(x.cat)} • ${esc(x.date)}</small></div><button class="btn" type="button" onclick="removeNews('${esc(x.id)}')">ลบ</button></div>`).join('') : '<p style="color:var(--muted);">ยังไม่มีข่าวในเครื่อง (กดบันทึกข่าวแรกได้เลย)</p>';
+      document.getElementById('list').innerHTML = arr.length
+        ? arr.map((x) => `<div class="item"><div><strong>${esc(x.title)}</strong><small>${esc(x.cat)} • ${esc(fmtDate(x.createdAt || x.date))} • ${(x.images || []).length} รูป</small></div><button class="btn" type="button" onclick="removeNews('${esc(x.id)}')">ลบ</button></div>`).join('')
+        : '<p style="color:var(--muted);">ยังไม่มีข่าวในเครื่อง</p>';
     }
     render();
   </script>
